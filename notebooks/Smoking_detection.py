@@ -519,33 +519,279 @@ def _(evidence_df, notes_df):
 
 
 @app.cell
-def _():
-    # CIE-9 codes interpretation and usage
+def _(evidence_df):
+    # summary of extracted entities
+    (
+        evidence_df
+        .groupby(
+            ["cui", "concept"],
+            as_index=False,
+        )
+        .agg(
+            n_mentions=("cui", "size"),
+            n_patients=("subject_id", "nunique"),
+        )
+        .sort_values(
+            "n_mentions",
+            ascending=False,
+        )
+    )
+    return
 
-    SMOKING_ICD9 = {
-        "305.1": {
+
+@app.cell
+def _():
+    # Mapping of MedCAT CUIs to smoking status categories
+
+    MEDCAT_MAPPING = {
+
+        # Current smoker 
+
+        "77176002": {
             "status": "current",
+            "group": "smoking_status",
+            "priority": 3,
+        },
+
+        "110483000": {
+            "status": "current",
+            "group": "smoking_status",
+            "priority": 3,
+        },
+
+        "65568007": {
+            "status": "current",
+            "group": "smoking_status",
+            "priority": 3,
+        },
+
+        "59978006": {
+            "status": "current",
+            "group": "smoking_status",
+            "priority": 3,
+        },
+
+        "428041000124106": {
+            "status": "current",
+            "group": "smoking_status",
+            "priority": 2,
+        },
+
+        "43381005": {
+            "status": "passive",
+            "group": "smoking_exposure",
+            "priority": 2,
+        },
+
+        # Former smoker 
+
+        "8517006": {
+            "status": "former",
+            "group": "smoking_status",
+            "priority": 3,
+        },
+
+        "160617001": {
+            "status": "former",
+            "group": "smoking_status",
+            "priority": 3,
+        },
+
+        "702975009": {
+            "status": "former",
+            "group": "smoking_status",
+            "priority": 3,
+        },
+
+        # Never smoker 
+
+        "8392000": {
+            "status": "never",
+            "group": "smoking_status",
+            "priority": 3,
+        },
+
+        "266919005": {
+            "status": "never",
+            "group": "smoking_status",
+            "priority": 3,
+        },
+
+        # Supporting evidence 
+
+        "365981007": {
+            "status": None,
+            "group": "supporting",
+            "priority": 1,
+        },
+
+        "266929003": {
+            "status": None,
+            "group": "supporting",
+            "priority": 1,
+        },
+
+        # Ignore 
+
+        "53103008": {
+            "status": None,
+            "group": "ignore",
+            "priority": 0,
+        },
+
+        "69620002": {
+            "status": None,
+            "group": "ignore",
+            "priority": 0,
+        },
+
+        "64197008": {
+            "status": None,
+            "group": "review",
+            "priority": 0,
+        },
+    }
+    return (MEDCAT_MAPPING,)
+
+
+@app.cell
+def _(MEDCAT_MAPPING, evidence_df):
+    # setting status, group, and priority columns in evidence_df based on MEDCAT_MAPPING
+
+    evidence_df["status"] = (
+        evidence_df["cui"]
+        .astype(str)
+        .map(lambda x: MEDCAT_MAPPING.get(x, {}).get("status"))
+    )
+
+    evidence_df["group"] = (
+        evidence_df["cui"]
+        .astype(str)
+        .map(lambda x: MEDCAT_MAPPING.get(x, {}).get("group"))
+    )
+
+    evidence_df["priority"] = (
+        evidence_df["cui"]
+        .astype(str)
+        .map(lambda x: MEDCAT_MAPPING.get(x, {}).get("priority"))
+    )
+    return
+
+
+@app.cell
+def _(evidence_df):
+    # Summary of extracted entities by smoking status and group
+    (
+        evidence_df
+        .groupby(
+            ["status", "group"],
+            dropna=False,
+        )
+        .size()
+        .sort_values(ascending=False)
+    )
+    return
+
+
+@app.cell
+def _(diagnosis_df):
+    # ICD-9 codes related to tobacco use
+    tobacco_icd9 = [
+        "3051",    # Tobacco use disorder
+        "V1582",   # Personal history of tobacco use
+        "98984",   # Toxic effect of tobacco
+        "6490",    # Tobacco use disorder complicating pregnancy/childbirth
+        "V4984"    # Bedridden? (remove if not needed; see note below)
+    ]
+
+    # Filter diagnosis table
+    tobacco_diagnosis_df = (
+        diagnosis_df.loc[
+            diagnosis_df["ICD9_CODE"].isin(tobacco_icd9)
+        ]
+        .copy()
+    )
+
+    # Summarize counts by ICD-9 code
+    tobacco_summary = (
+        tobacco_diagnosis_df
+        .groupby("ICD9_CODE")
+        .agg(
+            n_diagnoses=("ICD9_CODE", "size"),
+            n_patients=("SUBJECT_ID", "nunique"),
+            n_admissions=("HADM_ID", "nunique"),
+        )
+        .sort_values("n_diagnoses", ascending=False)
+        .reset_index()
+    )
+
+    tobacco_summary
+    return
+
+
+@app.cell
+def _(diagnosis_df):
+    # ICD-9 mapping for smoking-related diagnoses
+    ICD9_MAPPING = {
+        "3051": {
+            "status": "current",
+            "group": "smoking_status",
             "description": "Tobacco use disorder",
             "confidence": 1.0,
-            "evidence_type": "smoking_status",
         },
-
-        "V15.82": {
+        "V1582": {
             "status": "former",
+            "group": "smoking_status",
             "description": "History of tobacco use",
             "confidence": 1.0,
-            "evidence_type": "smoking_status",
         },
-
-        "989.84": {
+        "98984": {
             "status": None,
+            "group": "tobacco_related",
             "description": "Toxic effect of tobacco",
             "confidence": 0.8,
-            "evidence_type": "tobacco_related",
         },
     }
 
+    # extract smoking-related ICD-9 diagnoses
+    smoking_icd_df = (
+        diagnosis_df
+        .assign(
+            ICD9_CODE=lambda x: (
+                x["ICD9_CODE"]
+                .astype(str)
+                .str.upper()
+                .str.strip()
+            )
+        )
+        .loc[
+            lambda x: x["ICD9_CODE"].isin(ICD9_MAPPING)
+        ]
+        .copy()
+    )
 
+    # add normalized smoking information
+    smoking_icd_df = smoking_icd_df.assign(
+        status=lambda x: x["ICD9_CODE"].map(
+            lambda code: ICD9_MAPPING[code]["status"]
+        ),
+        group=lambda x: x["ICD9_CODE"].map(
+            lambda code: ICD9_MAPPING[code]["group"]
+        ),
+        description=lambda x: x["ICD9_CODE"].map(
+            lambda code: ICD9_MAPPING[code]["description"]
+        ),
+        confidence=lambda x: x["ICD9_CODE"].map(
+            lambda code: ICD9_MAPPING[code]["confidence"]
+        ),
+    )
+
+    smoking_icd_df.head()
+    return
+
+
+@app.cell
+def _():
     return
 
 
