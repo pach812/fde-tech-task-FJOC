@@ -34,3 +34,4 @@ smoking_findings_only*/
 .idea/
 .vscode/
 *.pptx
+!outputs/patient_smoking_status.csv

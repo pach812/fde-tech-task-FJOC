@@ -1,0 +1,996 @@
+patient_id,smoking_status,confidence,source_doc_count,notes
+82,unknown,0.0,0,No smoking evidence found
+109,current,0.99,1,Consistent evidence
+159,current,0.815,1,Consistent evidence
+256,unknown,0.0,0,No smoking evidence found
+274,unknown,0.0,0,No smoking evidence found
+313,unknown,0.0,0,No smoking evidence found
+534,unknown,0.0,0,No smoking evidence found
+564,former,1.0,2,Consistent evidence
+590,current,0.78,1,Consistent evidence
+627,current,0.99,1,Consistent evidence
+728,former,1.0,2,Consistent evidence
+813,unknown,0.0,0,No smoking evidence found
+840,never,0.99,1,Consistent evidence
+922,unknown,0.0,0,No smoking evidence found
+937,unknown,0.0,0,No smoking evidence found
+943,unknown,0.0,0,No smoking evidence found
+963,current,1.0,2,Consistent evidence
+1096,current,0.99,2,Conflicting evidence
+1179,unknown,0.0,0,No smoking evidence found
+1301,current,0.963,1,Consistent evidence
+1331,current,0.828,1,Consistent evidence
+1357,current,0.813,2,Conflicting evidence
+1375,former,1.0,1,Consistent evidence
+1452,unknown,0.0,0,No smoking evidence found
+1477,current,1.0,3,Conflicting evidence
+1573,unknown,0.0,0,No smoking evidence found
+1604,unknown,0.0,0,No smoking evidence found
+1606,current,0.844,1,Consistent evidence
+1610,unknown,0.0,0,No smoking evidence found
+1632,unknown,0.0,0,No smoking evidence found
+1633,current,0.827,1,Consistent evidence
+1662,unknown,0.0,0,No smoking evidence found
+1793,unknown,0.0,0,No smoking evidence found
+2046,unknown,0.0,0,No smoking evidence found
+2071,unknown,0.0,0,No smoking evidence found
+2117,unknown,0.0,0,No smoking evidence found
+2343,current,1.0,8,Consistent evidence
+2356,current,1.0,3,Conflicting evidence
+2385,current,0.896,1,Consistent evidence
+2423,current,0.888,1,Consistent evidence
+2467,former,1.0,0,Consistent evidence
+2512,current,1.0,0,Consistent evidence
+2527,unknown,0.0,0,No smoking evidence found
+2582,unknown,0.0,0,No smoking evidence found
+2707,unknown,0.0,0,No smoking evidence found
+2718,unknown,0.0,0,No smoking evidence found
+2738,current,0.829,1,Consistent evidence
+2840,passive,1.0,1,Consistent evidence
+2907,former,0.834,1,Consistent evidence
+2943,former,1.0,1,Consistent evidence
+3052,current,0.99,1,Consistent evidence
+3084,current,0.983,1,Consistent evidence
+3133,unknown,0.0,0,No smoking evidence found
+3265,current,1.0,4,Consistent evidence
+3393,unknown,0.0,0,No smoking evidence found
+3425,former,0.879,1,Consistent evidence
+3482,current,1.0,2,Consistent evidence
+3490,unknown,0.0,0,No smoking evidence found
+3504,unknown,0.0,0,No smoking evidence found
+3518,current,0.808,1,Consistent evidence
+3522,current,0.778,2,Conflicting evidence
+3528,unknown,0.0,0,No smoking evidence found
+3573,unknown,0.0,0,No smoking evidence found
+3728,unknown,0.0,0,No smoking evidence found
+3818,current,0.893,1,Consistent evidence
+3860,former,0.863,1,Consistent evidence
+3866,current,1.0,2,Consistent evidence
+3868,unknown,0.0,0,No smoking evidence found
+4056,unknown,0.0,0,No smoking evidence found
+4059,passive,1.0,1,Consistent evidence
+4088,unknown,0.0,0,No smoking evidence found
+4158,unknown,0.0,0,No smoking evidence found
+4213,unknown,0.0,0,No smoking evidence found
+4294,former,0.903,1,Consistent evidence
+4308,current,0.99,1,Consistent evidence
+4321,unknown,0.0,0,No smoking evidence found
+4325,current,1.0,1,Consistent evidence
+4329,unknown,0.0,0,No smoking evidence found
+4373,unknown,0.0,0,No smoking evidence found
+4467,unknown,0.0,0,No smoking evidence found
+4468,unknown,0.0,0,No smoking evidence found
+4488,unknown,0.0,0,No smoking evidence found
+4520,current,1.0,2,Conflicting evidence
+4579,current,0.967,2,Consistent evidence
+4713,current,0.919,2,Consistent evidence
+4795,current,1.0,1,Consistent evidence
+4802,current,0.775,1,Consistent evidence
+4973,unknown,0.0,0,No smoking evidence found
+5043,unknown,0.0,0,No smoking evidence found
+5157,unknown,0.0,0,No smoking evidence found
+5192,unknown,0.0,0,No smoking evidence found
+5242,current,0.882,5,Consistent evidence
+5256,current,0.792,1,Consistent evidence
+5412,unknown,0.0,0,No smoking evidence found
+5493,former,0.921,1,Consistent evidence
+5592,current,0.831,1,Consistent evidence
+5645,current,0.99,1,Consistent evidence
+5658,unknown,0.0,0,No smoking evidence found
+5672,former,1.0,4,Consistent evidence
+5754,current,1.0,1,Consistent evidence
+5772,former,1.0,1,Consistent evidence
+5774,unknown,0.0,0,No smoking evidence found
+5786,unknown,0.0,0,No smoking evidence found
+5791,unknown,0.0,0,No smoking evidence found
+5948,unknown,0.0,0,No smoking evidence found
+5975,unknown,0.0,0,No smoking evidence found
+5981,former,0.85,1,Consistent evidence
+6083,never,0.874,1,Consistent evidence
+6176,unknown,0.0,0,No smoking evidence found
+6213,unknown,0.0,0,No smoking evidence found
+6219,current,0.876,1,Consistent evidence
+6325,unknown,0.0,0,No smoking evidence found
+6352,unknown,0.0,0,No smoking evidence found
+6365,current,1.0,4,Conflicting evidence
+6383,unknown,0.0,0,No smoking evidence found
+6411,unknown,0.0,0,No smoking evidence found
+6588,unknown,0.0,0,No smoking evidence found
+6601,current,1.0,3,Consistent evidence
+6671,current,0.802,1,Consistent evidence
+6901,current,0.766,2,Conflicting evidence
+6930,former,1.0,1,Consistent evidence
+6946,unknown,0.0,0,No smoking evidence found
+6996,unknown,0.0,0,No smoking evidence found
+7013,unknown,0.0,0,No smoking evidence found
+7023,former,1.0,1,Consistent evidence
+7101,current,0.99,2,Consistent evidence
+7105,current,1.0,1,Consistent evidence
+7154,current,0.845,1,Consistent evidence
+7275,current,0.99,3,Consistent evidence
+7299,unknown,0.0,0,No smoking evidence found
+7353,current,0.793,1,Consistent evidence
+7379,unknown,0.0,0,No smoking evidence found
+7401,unknown,0.0,0,No smoking evidence found
+7470,current,0.838,1,Consistent evidence
+7512,current,0.99,1,Consistent evidence
+7534,current,0.853,1,Consistent evidence
+7577,current,1.0,1,Consistent evidence
+7696,current,0.86,2,Conflicting evidence
+7708,never,0.99,1,Consistent evidence
+7718,former,1.0,1,Consistent evidence
+7757,current,1.0,1,Conflicting evidence
+7797,unknown,0.0,0,No smoking evidence found
+7809,never,0.917,1,Consistent evidence
+7814,never,0.99,1,Consistent evidence
+7853,unknown,0.0,0,No smoking evidence found
+7870,current,0.769,1,Consistent evidence
+7959,former,1.0,1,Consistent evidence
+8186,unknown,0.0,0,No smoking evidence found
+8338,never,0.931,1,Consistent evidence
+8370,current,0.657,2,Conflicting evidence
+8381,current,1.0,2,Consistent evidence
+8398,unknown,0.0,0,No smoking evidence found
+8426,unknown,0.0,0,No smoking evidence found
+8496,unknown,0.0,0,No smoking evidence found
+8525,former,0.88,1,Consistent evidence
+8560,current,0.864,1,Consistent evidence
+8588,current,0.806,1,Consistent evidence
+8593,unknown,0.0,0,No smoking evidence found
+8638,unknown,0.0,0,No smoking evidence found
+8803,unknown,0.0,0,No smoking evidence found
+8896,unknown,0.0,0,No smoking evidence found
+8897,current,1.0,2,Conflicting evidence
+8954,current,0.99,1,Consistent evidence
+9021,current,0.771,2,Consistent evidence
+9165,former,0.841,1,Consistent evidence
+9238,unknown,0.0,0,No smoking evidence found
+9247,former,0.843,1,Consistent evidence
+9274,unknown,0.0,0,No smoking evidence found
+9287,unknown,0.0,0,No smoking evidence found
+9302,unknown,0.0,0,No smoking evidence found
+9363,unknown,0.0,0,No smoking evidence found
+9409,current,0.836,1,Consistent evidence
+9518,unknown,0.0,0,No smoking evidence found
+9626,former,1.0,1,Consistent evidence
+9677,current,0.567,1,Consistent evidence
+9743,unknown,0.0,0,No smoking evidence found
+9763,unknown,0.0,0,No smoking evidence found
+9856,never,0.99,1,Consistent evidence
+9870,current,0.924,1,Consistent evidence
+9889,never,1.0,1,Consistent evidence
+9890,unknown,0.0,0,No smoking evidence found
+9954,former,1.0,4,Consistent evidence
+10113,current,0.792,1,Consistent evidence
+10135,unknown,0.0,0,No smoking evidence found
+10235,unknown,0.0,0,No smoking evidence found
+10240,current,0.847,1,Consistent evidence
+10246,current,0.663,2,Consistent evidence
+10458,unknown,0.0,0,No smoking evidence found
+10469,passive,1.0,1,Consistent evidence
+10487,unknown,0.0,0,No smoking evidence found
+10615,current,0.681,2,Conflicting evidence
+10621,current,0.792,1,Consistent evidence
+10666,current,0.815,4,Conflicting evidence
+10751,unknown,0.0,0,No smoking evidence found
+10796,current,0.921,2,Conflicting evidence
+10824,current,0.846,1,Consistent evidence
+10884,unknown,0.0,0,No smoking evidence found
+10939,current,0.756,2,Conflicting evidence
+10950,former,0.751,1,Consistent evidence
+10958,never,1.0,1,Consistent evidence
+11008,unknown,0.0,0,No smoking evidence found
+11027,current,0.848,1,Consistent evidence
+11032,current,1.0,2,Conflicting evidence
+11058,unknown,0.0,0,No smoking evidence found
+11074,unknown,0.0,0,No smoking evidence found
+11098,unknown,0.0,0,No smoking evidence found
+11137,current,1.0,2,Consistent evidence
+11154,current,0.882,2,Conflicting evidence
+11158,current,0.848,2,Conflicting evidence
+11163,former,1.0,1,Consistent evidence
+11342,current,0.967,2,Conflicting evidence
+11378,unknown,0.0,0,No smoking evidence found
+11422,former,0.912,1,Consistent evidence
+11432,current,0.99,2,Conflicting evidence
+11481,unknown,0.0,0,No smoking evidence found
+11485,unknown,0.0,0,No smoking evidence found
+11494,unknown,0.0,0,No smoking evidence found
+11519,unknown,0.0,0,No smoking evidence found
+11559,unknown,0.0,0,No smoking evidence found
+11638,unknown,0.0,0,No smoking evidence found
+11758,current,0.923,1,Consistent evidence
+11764,former,1.0,4,Consistent evidence
+11769,unknown,0.0,0,No smoking evidence found
+11784,unknown,0.0,0,No smoking evidence found
+11809,former,1.0,1,Consistent evidence
+11822,unknown,0.0,0,No smoking evidence found
+11840,unknown,0.0,0,No smoking evidence found
+11861,unknown,0.0,0,No smoking evidence found
+11863,unknown,0.0,0,No smoking evidence found
+11969,unknown,0.0,0,No smoking evidence found
+11986,unknown,0.0,0,No smoking evidence found
+12024,current,0.807,1,Consistent evidence
+12119,current,0.99,2,Consistent evidence
+12194,unknown,0.0,0,No smoking evidence found
+12233,never,0.961,4,Consistent evidence
+12353,unknown,0.0,0,No smoking evidence found
+12377,unknown,0.0,0,No smoking evidence found
+12508,current,0.99,3,Consistent evidence
+12539,never,0.99,1,Consistent evidence
+12629,current,0.99,3,Conflicting evidence
+12762,unknown,0.0,0,No smoking evidence found
+12830,unknown,0.0,0,No smoking evidence found
+12856,current,0.99,1,Consistent evidence
+12885,current,0.937,2,Conflicting evidence
+12903,current,0.942,2,Consistent evidence
+12976,unknown,0.0,0,No smoking evidence found
+13024,current,1.0,1,Consistent evidence
+13045,current,0.825,1,Consistent evidence
+13123,current,0.844,1,Consistent evidence
+13245,current,0.805,6,Conflicting evidence
+13303,current,0.922,1,Consistent evidence
+13314,unknown,0.0,0,No smoking evidence found
+13330,unknown,0.0,0,No smoking evidence found
+13622,former,1.0,1,Consistent evidence
+13778,unknown,0.0,0,No smoking evidence found
+13928,current,0.839,2,Conflicting evidence
+13954,former,0.939,2,Consistent evidence
+13960,current,1.0,4,Consistent evidence
+14026,current,1.0,1,Consistent evidence
+14048,unknown,0.0,0,No smoking evidence found
+14149,passive,1.0,1,Consistent evidence
+14160,current,1.0,2,Consistent evidence
+14240,unknown,0.0,0,No smoking evidence found
+14404,former,1.0,1,Consistent evidence
+14412,current,0.856,2,Conflicting evidence
+14524,unknown,0.0,0,No smoking evidence found
+14688,former,0.906,2,Consistent evidence
+14764,unknown,0.0,0,No smoking evidence found
+14785,never,1.0,1,Consistent evidence
+14804,current,0.826,1,Consistent evidence
+14828,unknown,0.0,0,No smoking evidence found
+14860,current,1.0,2,Consistent evidence
+14877,unknown,0.0,0,No smoking evidence found
+14898,unknown,0.0,0,No smoking evidence found
+14946,current,0.748,4,Consistent evidence
+15011,unknown,0.0,0,No smoking evidence found
+15013,unknown,0.0,0,No smoking evidence found
+15069,current,0.817,1,Consistent evidence
+15162,unknown,0.0,0,No smoking evidence found
+15207,unknown,0.0,0,No smoking evidence found
+15404,unknown,0.0,0,No smoking evidence found
+15506,current,0.887,4,Conflicting evidence
+15644,former,1.0,1,Consistent evidence
+15666,current,0.99,2,Consistent evidence
+15682,unknown,0.0,0,No smoking evidence found
+15695,unknown,0.0,0,No smoking evidence found
+15793,unknown,0.0,0,No smoking evidence found
+15831,unknown,0.0,0,No smoking evidence found
+15861,former,0.687,3,Conflicting evidence
+15906,current,0.787,1,Consistent evidence
+15922,unknown,0.0,0,No smoking evidence found
+15930,unknown,0.0,0,No smoking evidence found
+15964,former,0.954,1,Consistent evidence
+15978,current,0.8,1,Consistent evidence
+16091,current,1.0,2,Consistent evidence
+16099,former,1.0,2,Consistent evidence
+16127,unknown,0.0,0,No smoking evidence found
+16187,unknown,0.0,0,No smoking evidence found
+16235,unknown,0.0,0,No smoking evidence found
+16248,unknown,0.0,0,No smoking evidence found
+16256,unknown,0.0,0,No smoking evidence found
+16320,current,0.764,2,Conflicting evidence
+16331,current,0.769,1,Consistent evidence
+16350,current,0.844,1,Consistent evidence
+16535,unknown,0.0,0,No smoking evidence found
+16540,unknown,0.0,0,No smoking evidence found
+16584,unknown,0.0,0,No smoking evidence found
+16605,current,0.838,1,Consistent evidence
+16726,unknown,0.0,0,No smoking evidence found
+16752,former,0.926,1,Consistent evidence
+16911,former,0.441,1,Consistent evidence
+16914,current,1.0,1,Consistent evidence
+16947,current,0.929,1,Consistent evidence
+16972,current,0.789,1,Consistent evidence
+16976,unknown,0.0,0,No smoking evidence found
+16988,unknown,0.0,0,No smoking evidence found
+17008,current,1.0,1,Consistent evidence
+17049,unknown,0.0,0,No smoking evidence found
+17076,unknown,0.0,0,No smoking evidence found
+17125,unknown,0.0,0,No smoking evidence found
+17194,unknown,0.0,0,No smoking evidence found
+17213,unknown,0.0,0,No smoking evidence found
+17218,current,1.0,2,Conflicting evidence
+17291,unknown,0.0,0,No smoking evidence found
+17336,unknown,0.0,0,No smoking evidence found
+17362,unknown,0.0,0,No smoking evidence found
+17367,unknown,0.0,0,No smoking evidence found
+17497,current,0.99,3,Conflicting evidence
+17531,former,1.0,0,Consistent evidence
+17541,unknown,0.0,0,No smoking evidence found
+17545,unknown,0.0,0,No smoking evidence found
+17589,current,1.0,1,Consistent evidence
+17591,former,1.0,1,Consistent evidence
+17718,current,0.8,1,Consistent evidence
+17735,never,0.89,1,Consistent evidence
+17765,current,0.536,1,Consistent evidence
+17797,never,1.0,1,Consistent evidence
+17820,unknown,0.0,0,No smoking evidence found
+17850,former,1.0,2,Consistent evidence
+17916,current,0.837,1,Consistent evidence
+17931,current,1.0,3,Consistent evidence
+17990,current,1.0,3,Conflicting evidence
+18011,unknown,0.0,0,No smoking evidence found
+18067,unknown,0.0,0,No smoking evidence found
+18161,former,1.0,1,Consistent evidence
+18215,current,1.0,1,Conflicting evidence
+18227,unknown,0.0,0,No smoking evidence found
+18285,current,0.792,5,Conflicting evidence
+18378,unknown,0.0,0,No smoking evidence found
+18468,unknown,0.0,0,No smoking evidence found
+18477,current,0.764,3,Conflicting evidence
+18500,former,0.431,2,Consistent evidence
+18511,current,0.99,1,Consistent evidence
+18541,current,0.962,1,Consistent evidence
+18589,current,0.959,2,Conflicting evidence
+18590,current,1.0,1,Consistent evidence
+18617,current,0.718,2,Conflicting evidence
+18684,unknown,0.0,0,No smoking evidence found
+18718,current,1.0,4,Conflicting evidence
+18735,never,0.99,1,Consistent evidence
+18839,unknown,0.0,0,No smoking evidence found
+18891,unknown,0.0,0,No smoking evidence found
+18897,unknown,0.0,0,No smoking evidence found
+18965,current,1.0,0,Consistent evidence
+18982,current,0.99,3,Conflicting evidence
+19029,unknown,0.0,0,No smoking evidence found
+19105,unknown,0.0,0,No smoking evidence found
+19184,current,1.0,2,Consistent evidence
+19233,unknown,0.0,0,No smoking evidence found
+19256,current,0.842,1,Consistent evidence
+19284,unknown,0.0,0,No smoking evidence found
+19335,unknown,0.0,0,No smoking evidence found
+19445,unknown,0.0,0,No smoking evidence found
+19506,current,0.99,2,Consistent evidence
+19625,unknown,0.0,0,No smoking evidence found
+19642,unknown,0.0,0,No smoking evidence found
+19646,current,1.0,2,Consistent evidence
+19740,unknown,0.0,0,No smoking evidence found
+19797,unknown,0.0,0,No smoking evidence found
+19837,unknown,0.0,0,No smoking evidence found
+19919,unknown,0.0,0,No smoking evidence found
+19958,current,0.836,1,Consistent evidence
+19983,unknown,0.0,0,No smoking evidence found
+20008,current,0.803,3,Conflicting evidence
+20050,never,1.0,1,Consistent evidence
+20060,current,1.0,2,Consistent evidence
+20061,current,1.0,1,Consistent evidence
+20173,current,0.99,1,Consistent evidence
+20211,unknown,0.0,0,No smoking evidence found
+20264,unknown,0.0,0,No smoking evidence found
+20643,current,0.99,2,Consistent evidence
+20804,current,0.685,1,Consistent evidence
+21081,unknown,0.0,0,No smoking evidence found
+21117,current,0.803,2,Conflicting evidence
+21132,current,0.927,1,Consistent evidence
+21216,former,1.0,1,Consistent evidence
+21319,never,0.99,1,Consistent evidence
+21365,current,0.836,1,Consistent evidence
+21452,former,0.894,1,Consistent evidence
+21470,unknown,0.0,0,No smoking evidence found
+21548,former,1.0,0,Consistent evidence
+21585,unknown,0.0,0,No smoking evidence found
+21645,unknown,0.0,0,No smoking evidence found
+21754,unknown,0.0,0,No smoking evidence found
+21777,current,0.825,3,Conflicting evidence
+21792,current,1.0,2,Consistent evidence
+21803,unknown,0.0,0,No smoking evidence found
+21975,former,1.0,2,Consistent evidence
+22001,unknown,0.0,0,No smoking evidence found
+22026,unknown,0.0,0,No smoking evidence found
+22052,former,1.0,1,Consistent evidence
+22208,current,0.894,1,Consistent evidence
+22268,unknown,0.0,0,No smoking evidence found
+22277,former,0.305,1,Consistent evidence
+22354,former,0.896,2,Consistent evidence
+22392,unknown,0.0,0,No smoking evidence found
+22396,unknown,0.0,0,No smoking evidence found
+22504,unknown,0.0,0,No smoking evidence found
+22505,unknown,0.0,0,No smoking evidence found
+22554,unknown,0.0,0,No smoking evidence found
+22574,current,0.819,1,Consistent evidence
+22687,unknown,0.0,0,No smoking evidence found
+22710,unknown,0.0,0,No smoking evidence found
+22812,current,1.0,4,Conflicting evidence
+22835,current,0.68,2,Consistent evidence
+22872,current,0.694,2,Conflicting evidence
+22920,unknown,0.0,0,No smoking evidence found
+22996,current,0.99,1,Consistent evidence
+23037,current,0.896,1,Consistent evidence
+23248,unknown,0.0,0,No smoking evidence found
+23252,never,0.768,1,Consistent evidence
+23304,unknown,0.0,0,No smoking evidence found
+23309,unknown,0.0,0,No smoking evidence found
+23325,current,1.0,1,Consistent evidence
+23350,current,1.0,1,Consistent evidence
+23359,current,1.0,1,Consistent evidence
+23541,unknown,0.0,0,No smoking evidence found
+23558,unknown,0.0,0,No smoking evidence found
+23641,unknown,0.0,0,No smoking evidence found
+23675,current,1.0,1,Consistent evidence
+23680,current,1.0,2,Consistent evidence
+23701,former,1.0,2,Consistent evidence
+23705,current,0.882,2,Consistent evidence
+23719,unknown,0.0,0,No smoking evidence found
+23720,unknown,0.0,0,No smoking evidence found
+23765,current,0.835,1,Consistent evidence
+23834,unknown,0.0,0,No smoking evidence found
+23933,current,0.904,1,Consistent evidence
+24177,current,1.0,1,Consistent evidence
+24199,current,0.831,1,Consistent evidence
+24361,current,1.0,1,Consistent evidence
+24374,never,0.99,1,Consistent evidence
+24436,passive,1.0,1,Consistent evidence
+24439,current,0.99,1,Consistent evidence
+24457,unknown,0.0,0,No smoking evidence found
+24548,unknown,0.0,0,No smoking evidence found
+24563,unknown,0.0,0,No smoking evidence found
+24573,former,1.0,0,Consistent evidence
+24577,current,1.0,1,Consistent evidence
+24578,current,0.847,2,Conflicting evidence
+24581,unknown,0.0,0,No smoking evidence found
+24622,never,1.0,1,Consistent evidence
+24653,unknown,0.0,0,No smoking evidence found
+24694,unknown,0.0,0,No smoking evidence found
+24787,unknown,0.0,0,No smoking evidence found
+24817,never,1.0,1,Consistent evidence
+24846,unknown,0.0,0,No smoking evidence found
+24870,unknown,0.0,0,No smoking evidence found
+24897,current,1.0,4,Conflicting evidence
+24898,former,1.0,2,Consistent evidence
+24953,current,1.0,2,Conflicting evidence
+24958,unknown,0.0,0,No smoking evidence found
+24990,current,1.0,3,Consistent evidence
+25051,current,0.819,1,Consistent evidence
+25151,never,1.0,1,Consistent evidence
+25332,unknown,0.0,0,No smoking evidence found
+25338,current,0.516,1,Consistent evidence
+25345,unknown,0.0,0,No smoking evidence found
+25353,unknown,0.0,0,No smoking evidence found
+25390,unknown,0.0,0,No smoking evidence found
+25392,unknown,0.0,0,No smoking evidence found
+25448,unknown,0.0,0,No smoking evidence found
+25464,unknown,0.0,0,No smoking evidence found
+25490,never,0.951,4,Consistent evidence
+25579,unknown,0.0,0,No smoking evidence found
+25590,former,0.916,1,Consistent evidence
+25609,current,0.856,6,Conflicting evidence
+25764,current,0.679,2,Consistent evidence
+25780,unknown,0.0,0,No smoking evidence found
+25809,current,0.873,1,Consistent evidence
+25854,unknown,0.0,0,No smoking evidence found
+25871,current,0.844,1,Consistent evidence
+25929,never,0.972,1,Consistent evidence
+26006,unknown,0.0,0,No smoking evidence found
+26092,current,0.726,1,Consistent evidence
+26118,current,0.754,2,Conflicting evidence
+26212,current,1.0,1,Consistent evidence
+26219,former,1.0,1,Consistent evidence
+26397,current,0.751,1,Consistent evidence
+26475,unknown,0.0,0,No smoking evidence found
+26506,former,1.0,1,Consistent evidence
+26516,former,1.0,1,Consistent evidence
+26737,current,0.732,2,Conflicting evidence
+26761,current,1.0,1,Consistent evidence
+26800,current,1.0,1,Consistent evidence
+26839,current,0.889,1,Consistent evidence
+27019,current,0.786,2,Conflicting evidence
+27037,unknown,0.0,0,No smoking evidence found
+27072,unknown,0.0,0,No smoking evidence found
+27111,unknown,0.0,0,No smoking evidence found
+27151,current,1.0,1,Consistent evidence
+27179,current,1.0,1,Consistent evidence
+27231,former,0.399,5,Consistent evidence
+27321,passive,1.0,1,Consistent evidence
+27393,current,1.0,1,Consistent evidence
+27443,unknown,0.0,0,No smoking evidence found
+27463,current,0.76,2,Conflicting evidence
+27471,unknown,0.0,0,No smoking evidence found
+27537,unknown,0.0,0,No smoking evidence found
+27565,unknown,0.0,0,No smoking evidence found
+27588,unknown,0.0,0,No smoking evidence found
+27672,current,1.0,1,Consistent evidence
+27732,unknown,0.0,0,No smoking evidence found
+27743,current,1.0,1,Consistent evidence
+27826,former,0.851,1,Consistent evidence
+27879,current,1.0,3,Consistent evidence
+27920,former,0.887,1,Consistent evidence
+27960,current,1.0,1,Consistent evidence
+28026,former,1.0,2,Consistent evidence
+28050,current,0.723,3,Conflicting evidence
+28055,unknown,0.0,0,No smoking evidence found
+28093,never,1.0,1,Consistent evidence
+28135,unknown,0.0,0,No smoking evidence found
+28236,former,1.0,0,Consistent evidence
+28291,current,1.0,2,Conflicting evidence
+28305,unknown,0.0,0,No smoking evidence found
+28378,never,1.0,1,Consistent evidence
+28429,current,0.609,2,Consistent evidence
+28491,unknown,0.0,0,No smoking evidence found
+28611,current,0.583,1,Consistent evidence
+28701,former,0.455,1,Consistent evidence
+28742,unknown,0.0,0,No smoking evidence found
+28828,current,1.0,1,Consistent evidence
+28888,unknown,0.0,0,No smoking evidence found
+28905,current,1.0,1,Consistent evidence
+28939,unknown,0.0,0,No smoking evidence found
+28993,current,0.888,2,Consistent evidence
+29145,current,0.99,3,Conflicting evidence
+29191,never,0.978,1,Consistent evidence
+29272,unknown,0.0,0,No smoking evidence found
+29341,unknown,0.0,0,No smoking evidence found
+29364,unknown,0.0,0,No smoking evidence found
+29378,current,0.99,4,Conflicting evidence
+29394,current,1.0,1,Consistent evidence
+29483,former,1.0,1,Consistent evidence
+29660,current,0.913,1,Consistent evidence
+29664,current,1.0,7,Conflicting evidence
+29724,current,1.0,1,Consistent evidence
+29744,current,0.961,10,Conflicting evidence
+29823,current,0.99,1,Consistent evidence
+29837,unknown,0.0,0,No smoking evidence found
+29862,current,1.0,2,Consistent evidence
+29878,current,1.0,3,Consistent evidence
+29966,unknown,0.0,0,No smoking evidence found
+29991,current,1.0,2,Consistent evidence
+30011,unknown,0.0,0,No smoking evidence found
+30031,unknown,0.0,0,No smoking evidence found
+30064,unknown,0.0,0,No smoking evidence found
+30198,current,1.0,1,Consistent evidence
+30243,current,0.752,4,Consistent evidence
+30351,unknown,0.0,0,No smoking evidence found
+30408,current,0.99,1,Consistent evidence
+30451,current,0.827,2,Conflicting evidence
+30463,former,1.0,1,Consistent evidence
+30496,current,0.99,3,Conflicting evidence
+30530,unknown,0.0,0,No smoking evidence found
+30540,former,1.0,0,Consistent evidence
+30596,current,0.771,1,Consistent evidence
+30616,never,1.0,1,Consistent evidence
+30640,unknown,0.0,0,No smoking evidence found
+30659,unknown,0.0,0,No smoking evidence found
+30710,current,0.766,1,Consistent evidence
+30745,current,0.814,1,Consistent evidence
+30754,current,1.0,1,Consistent evidence
+30805,current,1.0,1,Consistent evidence
+30859,current,0.849,3,Conflicting evidence
+30864,unknown,0.0,0,No smoking evidence found
+30869,current,0.757,1,Consistent evidence
+30927,current,0.693,1,Consistent evidence
+30932,current,0.823,4,Conflicting evidence
+30952,current,0.824,1,Consistent evidence
+30995,current,1.0,1,Consistent evidence
+31007,former,1.0,1,Consistent evidence
+31078,unknown,0.0,0,No smoking evidence found
+31091,unknown,0.0,0,No smoking evidence found
+31122,current,1.0,1,Consistent evidence
+31151,current,0.816,1,Consistent evidence
+31171,current,1.0,2,Consistent evidence
+31185,current,0.91,2,Conflicting evidence
+31314,unknown,0.0,0,No smoking evidence found
+31382,unknown,0.0,0,No smoking evidence found
+31480,current,0.86,1,Consistent evidence
+31569,current,1.0,1,Consistent evidence
+31608,current,0.893,3,Conflicting evidence
+31642,current,0.99,1,Consistent evidence
+31654,current,0.791,1,Consistent evidence
+31682,unknown,0.0,0,No smoking evidence found
+31766,current,1.0,2,Conflicting evidence
+31782,unknown,0.0,0,No smoking evidence found
+31815,never,1.0,1,Consistent evidence
+31839,current,0.615,1,Consistent evidence
+31871,unknown,0.0,0,No smoking evidence found
+31906,current,1.0,1,Consistent evidence
+31907,unknown,0.0,0,No smoking evidence found
+31934,unknown,0.0,0,No smoking evidence found
+31985,current,0.855,3,Conflicting evidence
+32039,current,0.99,1,Conflicting evidence
+32050,current,1.0,4,Consistent evidence
+32077,former,1.0,1,Consistent evidence
+32099,unknown,0.0,0,No smoking evidence found
+32118,unknown,0.0,0,No smoking evidence found
+32119,unknown,0.0,0,No smoking evidence found
+32244,current,0.834,1,Consistent evidence
+32286,current,0.768,8,Conflicting evidence
+32324,current,0.814,1,Consistent evidence
+32326,unknown,0.0,0,No smoking evidence found
+32331,former,1.0,1,Consistent evidence
+32436,current,0.907,3,Consistent evidence
+32448,current,1.0,1,Consistent evidence
+32453,unknown,0.0,0,No smoking evidence found
+32593,never,1.0,1,Consistent evidence
+32746,unknown,0.0,0,No smoking evidence found
+32775,unknown,0.0,0,No smoking evidence found
+32776,unknown,0.0,0,No smoking evidence found
+40177,former,1.0,1,Consistent evidence
+40464,current,1.0,1,Consistent evidence
+40787,former,1.0,1,Consistent evidence
+40875,unknown,0.0,0,No smoking evidence found
+41024,unknown,0.0,0,No smoking evidence found
+41067,unknown,0.0,0,No smoking evidence found
+41143,former,1.0,2,Consistent evidence
+41494,unknown,0.0,0,No smoking evidence found
+41525,current,1.0,2,Conflicting evidence
+41754,unknown,0.0,0,No smoking evidence found
+41782,unknown,0.0,0,No smoking evidence found
+41956,unknown,0.0,0,No smoking evidence found
+41958,former,0.918,1,Consistent evidence
+42035,never,0.951,1,Consistent evidence
+42232,former,1.0,1,Consistent evidence
+42292,current,1.0,0,Consistent evidence
+42366,unknown,0.0,0,No smoking evidence found
+42477,unknown,0.0,0,No smoking evidence found
+43431,current,1.0,1,Consistent evidence
+43520,never,0.99,1,Consistent evidence
+43746,unknown,0.0,0,No smoking evidence found
+44146,never,1.0,2,Consistent evidence
+44421,current,1.0,3,Consistent evidence
+44494,unknown,0.0,0,No smoking evidence found
+44546,former,1.0,11,Consistent evidence
+44632,unknown,0.0,0,No smoking evidence found
+44741,unknown,0.0,0,No smoking evidence found
+44812,current,0.884,6,Consistent evidence
+44820,former,1.0,2,Consistent evidence
+44823,current,0.811,1,Consistent evidence
+45124,current,0.812,1,Consistent evidence
+45309,never,0.951,1,Consistent evidence
+45410,former,1.0,2,Consistent evidence
+45576,never,1.0,1,Consistent evidence
+45646,never,0.99,1,Consistent evidence
+45684,current,0.858,5,Conflicting evidence
+45781,former,1.0,0,Consistent evidence
+45788,unknown,0.0,0,No smoking evidence found
+45995,current,0.808,1,Consistent evidence
+46011,current,1.0,0,Consistent evidence
+46041,current,1.0,11,Conflicting evidence
+46123,unknown,0.0,0,No smoking evidence found
+46251,unknown,0.0,0,No smoking evidence found
+46853,current,1.0,7,Conflicting evidence
+47556,current,0.96,3,Conflicting evidence
+47563,current,1.0,1,Consistent evidence
+47684,unknown,0.0,0,No smoking evidence found
+47775,unknown,0.0,0,No smoking evidence found
+48036,unknown,0.0,0,No smoking evidence found
+48059,former,1.0,2,Consistent evidence
+48159,current,1.0,1,Consistent evidence
+48189,unknown,0.0,0,No smoking evidence found
+48237,current,0.871,1,Consistent evidence
+48274,unknown,0.0,0,No smoking evidence found
+48348,current,0.929,1,Consistent evidence
+48388,unknown,0.0,0,No smoking evidence found
+48692,unknown,0.0,0,No smoking evidence found
+48730,current,1.0,1,Consistent evidence
+48868,unknown,0.0,0,No smoking evidence found
+49226,unknown,0.0,0,No smoking evidence found
+49304,unknown,0.0,0,No smoking evidence found
+49380,former,0.914,1,Consistent evidence
+49435,current,1.0,11,Consistent evidence
+49453,current,0.875,3,Conflicting evidence
+49480,current,0.586,1,Consistent evidence
+49604,current,1.0,0,Consistent evidence
+49615,former,1.0,2,Consistent evidence
+49634,unknown,0.0,0,No smoking evidence found
+49796,unknown,0.0,0,No smoking evidence found
+49951,unknown,0.0,0,No smoking evidence found
+49971,unknown,0.0,0,No smoking evidence found
+50321,unknown,0.0,0,No smoking evidence found
+50409,former,0.42,2,Consistent evidence
+50447,current,1.0,1,Consistent evidence
+50544,never,1.0,1,Consistent evidence
+50575,current,1.0,2,Conflicting evidence
+50981,current,1.0,1,Consistent evidence
+51027,current,1.0,3,Consistent evidence
+51091,current,1.0,6,Consistent evidence
+51327,current,0.865,1,Conflicting evidence
+51384,current,0.99,2,Consistent evidence
+51462,former,1.0,1,Conflicting evidence
+51597,unknown,0.0,0,No smoking evidence found
+52002,never,0.99,4,Consistent evidence
+52551,current,1.0,2,Conflicting evidence
+52974,current,0.824,1,Consistent evidence
+53176,unknown,0.0,0,No smoking evidence found
+53314,current,0.887,1,Consistent evidence
+53775,unknown,0.0,0,No smoking evidence found
+53865,former,1.0,0,Consistent evidence
+53964,current,0.948,6,Consistent evidence
+54348,former,0.333,1,Consistent evidence
+54393,former,1.0,0,Consistent evidence
+54729,unknown,0.0,0,No smoking evidence found
+54826,unknown,0.0,0,No smoking evidence found
+55193,unknown,0.0,0,No smoking evidence found
+55369,current,1.0,1,Consistent evidence
+55523,current,1.0,1,Consistent evidence
+55722,current,1.0,3,Consistent evidence
+55746,former,1.0,0,Consistent evidence
+55759,current,1.0,5,Consistent evidence
+55799,current,1.0,2,Consistent evidence
+55971,unknown,0.0,0,No smoking evidence found
+55973,current,1.0,1,Consistent evidence
+56115,current,0.779,2,Conflicting evidence
+56267,unknown,0.0,0,No smoking evidence found
+56334,unknown,0.0,0,No smoking evidence found
+56340,current,1.0,3,Consistent evidence
+56502,current,0.829,1,Conflicting evidence
+56825,unknown,0.0,0,No smoking evidence found
+58240,current,0.817,1,Consistent evidence
+58433,current,1.0,1,Conflicting evidence
+58508,current,1.0,0,Consistent evidence
+58586,unknown,0.0,0,No smoking evidence found
+58654,current,1.0,2,Consistent evidence
+58692,former,0.577,2,Consistent evidence
+58732,never,1.0,1,Consistent evidence
+59113,unknown,0.0,0,No smoking evidence found
+59138,unknown,0.0,0,No smoking evidence found
+59388,unknown,0.0,0,No smoking evidence found
+59425,former,1.0,1,Consistent evidence
+59612,current,0.921,1,Consistent evidence
+59829,former,1.0,0,Consistent evidence
+60057,current,0.671,2,Conflicting evidence
+60115,former,1.0,1,Consistent evidence
+60180,unknown,0.0,0,No smoking evidence found
+60228,current,0.849,1,Consistent evidence
+60274,unknown,0.0,0,No smoking evidence found
+60477,unknown,0.0,0,No smoking evidence found
+60595,unknown,0.0,0,No smoking evidence found
+60707,current,1.0,1,Conflicting evidence
+60842,current,1.0,1,Consistent evidence
+61179,unknown,0.0,0,No smoking evidence found
+61417,unknown,0.0,0,No smoking evidence found
+61424,former,1.0,1,Consistent evidence
+61835,never,1.0,1,Consistent evidence
+62212,former,0.895,1,Consistent evidence
+62389,unknown,0.0,0,No smoking evidence found
+62559,unknown,0.0,0,No smoking evidence found
+62564,current,0.99,1,Consistent evidence
+62733,current,1.0,1,Conflicting evidence
+62745,unknown,0.0,0,No smoking evidence found
+62774,unknown,0.0,0,No smoking evidence found
+62841,unknown,0.0,0,No smoking evidence found
+63292,current,0.909,1,Consistent evidence
+63407,current,1.0,1,Consistent evidence
+63539,former,0.558,1,Consistent evidence
+63563,current,0.601,3,Conflicting evidence
+63569,current,1.0,2,Conflicting evidence
+63572,current,0.947,3,Consistent evidence
+63769,current,0.826,3,Consistent evidence
+64160,unknown,0.0,0,No smoking evidence found
+64172,unknown,0.0,0,No smoking evidence found
+64721,current,1.0,3,Conflicting evidence
+64796,current,1.0,39,Conflicting evidence
+64969,unknown,0.0,0,No smoking evidence found
+65502,unknown,0.0,0,No smoking evidence found
+65815,former,1.0,4,Consistent evidence
+65894,current,1.0,11,Conflicting evidence
+65973,unknown,0.0,0,No smoking evidence found
+66079,unknown,0.0,0,No smoking evidence found
+66264,current,1.0,1,Consistent evidence
+66405,unknown,0.0,0,No smoking evidence found
+66720,current,0.99,2,Consistent evidence
+66736,current,1.0,1,Consistent evidence
+66974,current,1.0,3,Consistent evidence
+67042,unknown,0.0,0,No smoking evidence found
+67158,current,1.0,3,Conflicting evidence
+67365,former,1.0,4,Consistent evidence
+67388,unknown,0.0,0,No smoking evidence found
+67796,former,1.0,1,Consistent evidence
+67967,current,0.868,6,Conflicting evidence
+67984,current,1.0,2,Consistent evidence
+68024,unknown,0.0,0,No smoking evidence found
+68127,unknown,0.0,0,No smoking evidence found
+68201,unknown,0.0,0,No smoking evidence found
+68477,unknown,0.0,0,No smoking evidence found
+68502,unknown,0.0,0,No smoking evidence found
+68894,current,1.0,1,Consistent evidence
+68907,current,1.0,6,Consistent evidence
+69158,former,0.787,1,Consistent evidence
+69225,former,1.0,0,Consistent evidence
+69272,unknown,0.0,0,No smoking evidence found
+69447,unknown,0.0,0,No smoking evidence found
+69684,current,0.99,4,Consistent evidence
+69745,current,1.0,1,Consistent evidence
+69787,current,0.918,3,Consistent evidence
+69890,unknown,0.0,0,No smoking evidence found
+70123,unknown,0.0,0,No smoking evidence found
+70191,unknown,0.0,0,No smoking evidence found
+70285,former,1.0,0,Consistent evidence
+70456,former,1.0,1,Consistent evidence
+70592,former,1.0,0,Consistent evidence
+70664,unknown,0.0,0,No smoking evidence found
+70745,current,0.99,1,Consistent evidence
+70872,never,0.889,3,Consistent evidence
+71012,unknown,0.0,0,No smoking evidence found
+71025,unknown,0.0,0,No smoking evidence found
+71297,never,0.548,1,Consistent evidence
+71332,current,0.875,38,Conflicting evidence
+71473,never,0.672,1,Consistent evidence
+71493,former,1.0,1,Consistent evidence
+71586,unknown,0.0,0,No smoking evidence found
+71851,current,0.822,1,Consistent evidence
+72229,unknown,0.0,0,No smoking evidence found
+72297,unknown,0.0,0,No smoking evidence found
+72847,current,1.0,1,Consistent evidence
+72969,unknown,0.0,0,No smoking evidence found
+72997,former,0.896,1,Consistent evidence
+73087,unknown,0.0,0,No smoking evidence found
+73169,unknown,0.0,0,No smoking evidence found
+73440,never,1.0,1,Consistent evidence
+73713,former,1.0,1,Consistent evidence
+73749,current,0.99,2,Conflicting evidence
+73843,current,0.99,1,Consistent evidence
+73876,unknown,0.0,0,No smoking evidence found
+73958,current,1.0,1,Consistent evidence
+74392,unknown,0.0,0,No smoking evidence found
+74463,current,0.885,1,Consistent evidence
+74545,unknown,0.0,0,No smoking evidence found
+74740,current,0.99,2,Conflicting evidence
+74793,unknown,0.0,0,No smoking evidence found
+74886,unknown,0.0,0,No smoking evidence found
+75001,current,0.904,2,Consistent evidence
+75305,current,0.853,2,Conflicting evidence
+75347,current,0.891,1,Consistent evidence
+75575,unknown,0.0,0,No smoking evidence found
+75696,current,0.748,1,Consistent evidence
+75722,unknown,0.0,0,No smoking evidence found
+75752,current,0.787,13,Conflicting evidence
+76118,unknown,0.0,0,No smoking evidence found
+76126,current,1.0,1,Consistent evidence
+76435,former,0.914,1,Consistent evidence
+76454,current,0.906,2,Consistent evidence
+76799,never,0.99,1,Consistent evidence
+76820,current,1.0,1,Consistent evidence
+76899,unknown,0.0,0,No smoking evidence found
+77275,unknown,0.0,0,No smoking evidence found
+77589,unknown,0.0,0,No smoking evidence found
+77664,unknown,0.0,0,No smoking evidence found
+77690,unknown,0.0,0,No smoking evidence found
+77732,unknown,0.0,0,No smoking evidence found
+77746,former,1.0,2,Consistent evidence
+77816,current,0.99,1,Consistent evidence
+78263,current,0.896,1,Consistent evidence
+78298,current,0.936,3,Conflicting evidence
+78565,current,0.843,1,Consistent evidence
+79051,unknown,0.0,0,No smoking evidence found
+79224,unknown,0.0,0,No smoking evidence found
+79596,current,0.896,1,Consistent evidence
+79713,current,0.915,4,Conflicting evidence
+79735,unknown,0.0,0,No smoking evidence found
+79851,current,0.898,2,Conflicting evidence
+79863,former,1.0,1,Consistent evidence
+79880,unknown,0.0,0,No smoking evidence found
+79996,current,1.0,1,Consistent evidence
+80106,unknown,0.0,0,No smoking evidence found
+80237,former,0.865,2,Consistent evidence
+80594,current,0.943,1,Consistent evidence
+80628,current,1.0,0,Consistent evidence
+81096,current,0.784,4,Conflicting evidence
+81114,unknown,0.0,0,No smoking evidence found
+81560,unknown,0.0,0,No smoking evidence found
+81630,current,1.0,0,Consistent evidence
+81636,unknown,0.0,0,No smoking evidence found
+82091,unknown,0.0,0,No smoking evidence found
+82205,current,1.0,2,Consistent evidence
+82799,unknown,0.0,0,No smoking evidence found
+82970,unknown,0.0,0,No smoking evidence found
+83514,unknown,0.0,0,No smoking evidence found
+83751,current,1.0,1,Consistent evidence
+84057,unknown,0.0,0,No smoking evidence found
+84116,current,1.0,2,Consistent evidence
+84187,unknown,0.0,0,No smoking evidence found
+84421,former,1.0,0,Consistent evidence
+84523,former,1.0,1,Consistent evidence
+84583,unknown,0.0,0,No smoking evidence found
+84745,unknown,0.0,0,No smoking evidence found
+84890,current,1.0,1,Consistent evidence
+84914,current,1.0,0,Consistent evidence
+84966,unknown,0.0,0,No smoking evidence found
+84979,current,1.0,3,Conflicting evidence
+85141,current,0.99,7,Conflicting evidence
+85673,unknown,0.0,0,No smoking evidence found
+86089,unknown,0.0,0,No smoking evidence found
+86233,unknown,0.0,0,No smoking evidence found
+86279,current,1.0,1,Consistent evidence
+86340,unknown,0.0,0,No smoking evidence found
+86561,former,0.793,1,Consistent evidence
+86872,current,0.82,2,Consistent evidence
+86921,unknown,0.0,0,No smoking evidence found
+87174,never,1.0,1,Consistent evidence
+87263,unknown,0.0,0,No smoking evidence found
+87331,current,1.0,0,Consistent evidence
+87428,former,1.0,0,Consistent evidence
+87585,unknown,0.0,0,No smoking evidence found
+88003,current,0.99,1,Consistent evidence
+88212,current,0.99,1,Consistent evidence
+88458,current,1.0,0,Consistent evidence
+88733,current,0.948,8,Conflicting evidence
+88832,unknown,0.0,0,No smoking evidence found
+88856,current,0.602,2,Conflicting evidence
+89205,unknown,0.0,0,No smoking evidence found
+89287,unknown,0.0,0,No smoking evidence found
+89290,current,0.966,15,Conflicting evidence
+89394,former,1.0,2,Consistent evidence
+89797,unknown,0.0,0,No smoking evidence found
+89964,current,1.0,2,Conflicting evidence
+90044,former,0.722,1,Consistent evidence
+90310,former,0.472,1,Consistent evidence
+90455,current,0.687,4,Conflicting evidence
+91018,current,0.891,1,Consistent evidence
+91079,current,1.0,3,Conflicting evidence
+91103,unknown,0.0,0,No smoking evidence found
+91313,current,0.815,45,Conflicting evidence
+92281,unknown,0.0,0,No smoking evidence found
+92346,current,1.0,2,Consistent evidence
+92383,current,0.652,1,Conflicting evidence
+92426,former,0.907,1,Consistent evidence
+92440,unknown,0.0,0,No smoking evidence found
+92644,current,0.929,7,Conflicting evidence
+93265,former,1.0,1,Consistent evidence
+93360,current,1.0,1,Consistent evidence
+93435,current,0.99,2,Conflicting evidence
+93517,unknown,0.0,0,No smoking evidence found
+93637,current,0.792,1,Consistent evidence
+94046,former,0.8,2,Consistent evidence
+94213,unknown,0.0,0,No smoking evidence found
+94307,unknown,0.0,0,No smoking evidence found
+94609,unknown,0.0,0,No smoking evidence found
+94665,current,1.0,4,Conflicting evidence
+95000,unknown,0.0,0,No smoking evidence found
+95013,former,0.84,2,Consistent evidence
+95182,former,1.0,2,Consistent evidence
+95372,never,1.0,1,Consistent evidence
+96071,current,0.635,3,Conflicting evidence
+96137,unknown,0.0,0,No smoking evidence found
+96218,current,0.771,1,Consistent evidence
+96250,unknown,0.0,0,No smoking evidence found
+96356,current,0.87,1,Consistent evidence
+96705,unknown,0.0,0,No smoking evidence found
+96741,unknown,0.0,0,No smoking evidence found
+96838,current,0.99,1,Consistent evidence
+97181,current,1.0,7,Conflicting evidence
+97264,unknown,0.0,0,No smoking evidence found
+97672,unknown,0.0,0,No smoking evidence found
+97714,unknown,0.0,0,No smoking evidence found
+97769,unknown,0.0,0,No smoking evidence found
+97868,current,0.765,2,Conflicting evidence
+97902,unknown,0.0,0,No smoking evidence found
+97916,former,1.0,2,Consistent evidence
+98001,former,1.0,1,Consistent evidence
+98039,current,1.0,2,Conflicting evidence
+98309,current,1.0,3,Consistent evidence
+98664,current,1.0,2,Conflicting evidence
+98669,current,1.0,1,Consistent evidence
+99408,current,1.0,2,Consistent evidence
+99461,unknown,0.0,0,No smoking evidence found
+99510,unknown,0.0,0,No smoking evidence found
+99777,unknown,0.0,0,No smoking evidence found
+99985,unknown,0.0,0,No smoking evidence found
