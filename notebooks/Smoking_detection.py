@@ -5,6 +5,7 @@
 #     "medcat[spacy]==2.8.6",
 #     "numpy==2.5.1",
 #     "pandas==2.3.3",
+#     "pyarrow==25.0.0",
 #     "spacy==3.8.13",
 #     "tqdm==4.68.4",
 # ]
@@ -383,62 +384,94 @@ def extract_entities(note_row, cat, context_window=60):
     return rows
 
 
-@app.cell
-def _(cat, notes_df, output_path):
-    cache_entities = output_path / "all_entities.pkl"
-    cache_evidence = output_path / "evidence_df.parquet"
+@app.function
+def extract_entities_batch(
+    notes_df,
+    cat,
+    cache_file,
+    context_window=60,
+    save_every=500,
+):
+    """
+    Extract MedCAT entities from all clinical notes with persistent caching.
 
+    Parameters
+    ----------
+    notes_df : pandas.DataFrame
+        Clinical notes to process.
+    cat : medcat.CAT
+        Loaded MedCAT model.
+    cache_file : pathlib.Path
+        Location of the entity cache.
+    context_window : int
+        Number of surrounding characters included in the context.
+    save_every : int
+        Save intermediate results every N processed notes.
 
-    # load or create raw entities
+    Returns
+    -------
+    list[dict]
+        One dictionary per extracted entity.
+    """
 
-
-    if cache_entities.exists():
+    if cache_file.exists():
 
         print("Loading cached entities...")
 
-        with open(cache_entities, "rb") as f:
-            all_entities = pickle.load(f)
+        with open(cache_file, "rb") as f:
+            return pickle.load(f)
 
-    else:
+    all_entities = []
 
-        print("Running extraction...")
-
-        all_entities = []
-
-        for _, note in tqdm(
+    for i, (_, note) in enumerate(
+        tqdm(
             notes_df.iterrows(),
             total=len(notes_df),
             desc="Processing notes",
-        ):
+        ),
+        start=1,
+    ):
 
-            all_entities.extend(
-                extract_entities(
-                    note_row=note,
-                    cat=cat,
-                    context_window=60,
-                )
+        all_entities.extend(
+            extract_entities(
+                note_row=note,
+                cat=cat,
+                context_window=context_window,
             )
+        )
 
-        with open(cache_entities, "wb") as f:
-            pickle.dump(all_entities, f)
+        if i % save_every == 0:
 
-        print(f"Saved: {cache_entities}")
+            with open(cache_file, "wb") as f:
+                pickle.dump(all_entities, f)
+
+    with open(cache_file, "wb") as f:
+        pickle.dump(all_entities, f)
+
+    return all_entities
 
 
+@app.cell
+def _(cat, notes_df, output_path):
+    cache_entities = output_path / "entities.pkl"
 
-    # load or create evidence dataframe
+    all_entities = extract_entities_batch(
+        notes_df=notes_df,
+        cat=cat,
+        cache_file=cache_entities,
+        context_window=60,
+        save_every=500,
+    )
+    return (all_entities,)
 
+
+@app.cell
+def _(all_entities, output_path):
+    cache_evidence = output_path / "evidence_df.pkl"
 
     if cache_evidence.exists():
-
-        print("Loading cached evidence dataframe...")
-
-        evidence_df = pd.read_parquet(cache_evidence)
-
+        evidence_df = pd.read_pickle(cache_evidence)
     else:
-
-        print("Building evidence dataframe...")
-
         evidence_df = (
             pd.DataFrame(all_entities)
             .sort_values(
@@ -452,52 +485,8 @@ def _(cat, notes_df, output_path):
             .reset_index(drop=True)
         )
 
-        evidence_df.to_parquet(
-            cache_evidence,
-            index=False,
-        )
-
-        print(f"Saved: {cache_evidence}")
-
-
-    print(f"\nEntities: {len(all_entities):,}")
-    print(f"Evidence rows: {len(evidence_df):,}")
-
-    evidence_df.head(20)
-    return all_entities, evidence_df
-
-
-@app.cell
-def _(cat):
-    import inspect
-
-    methods = [
-        name
-        for name in dir(cat)
-        if any(
-            keyword in name.lower()
-            for keyword in [
-                "multi",
-                "batch",
-                "pipe",
-                "text",
-                "entity",
-            ]
-        )
-    ]
-
-    methods
-    return
-
-
-@app.cell
-def _(all_entities, output_path):
-    cache_file = output_path / "all_entities.pkl"
-
-    with open(cache_file, "wb") as f:
-        pickle.dump(all_entities, f)
-
-    return
+        evidence_df.to_pickle(cache_evidence)
+    return (evidence_df,)
 
 
 @app.cell
@@ -526,6 +515,37 @@ def _(evidence_df, notes_df):
     )
 
     summary
+    return
+
+
+@app.cell
+def _():
+    # CIE-9 codes interpretation and usage
+
+    SMOKING_ICD9 = {
+        "305.1": {
+            "status": "current",
+            "description": "Tobacco use disorder",
+            "confidence": 1.0,
+            "evidence_type": "smoking_status",
+        },
+
+        "V15.82": {
+            "status": "former",
+            "description": "History of tobacco use",
+            "confidence": 1.0,
+            "evidence_type": "smoking_status",
+        },
+
+        "989.84": {
+            "status": None,
+            "description": "Toxic effect of tobacco",
+            "confidence": 0.8,
+            "evidence_type": "tobacco_related",
+        },
+    }
+
+
     return
 
 

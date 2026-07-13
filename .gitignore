@@ -8,6 +8,7 @@ venv/
 *.egg-info/
 dist/
 build/
+*.pkl
 
 # MedCAT model packs — do not commit
 *.zip
