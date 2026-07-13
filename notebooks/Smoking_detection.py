@@ -2,10 +2,12 @@
 # requires-python = ">=3.14"
 # dependencies = [
 #     "marimo>=0.23.14",
+#     "matplotlib==3.11.0",
 #     "medcat[spacy]==2.8.6",
 #     "numpy==2.5.1",
 #     "pandas==2.3.3",
 #     "pyarrow==25.0.0",
+#     "seaborn==0.13.2",
 #     "spacy==3.8.13",
 #     "tqdm==4.68.4",
 # ]
@@ -17,12 +19,13 @@ __generated_with = "0.23.14"
 app = marimo.App(width="full")
 
 with app.setup:
-    from medcat.cat import CAT
+    import pickle
     import pandas as pd
-    import numpy as np
+    import seaborn as sns
+    import matplotlib.pyplot as plt
     from pathlib import Path
     from tqdm.auto import tqdm
-    import pickle
+    from medcat.cat import CAT
 
 
 @app.cell
@@ -39,10 +42,11 @@ def _():
     data_path = root_path / "data"
     model_path = root_path / "models" / "smoking_findings_only_a7554ffe6df0f97f"
     output_path = root_path / "outputs"
+    figures_path = output_path / "figures"
 
     notes_df = pd.read_csv(data_path / "NOTEEVENTS.csv")
     diagnosis_df = pd.read_csv(data_path / "DIAGNOSES_ICD_1000HADM_IDs.csv")
-    return diagnosis_df, model_path, notes_df, output_path
+    return diagnosis_df, figures_path, model_path, notes_df, output_path
 
 
 @app.cell
@@ -1016,12 +1020,300 @@ def _(diagnosis_df, notes_df, resolved_patient_status_df):
 
 @app.cell
 def _(output_path, patient_smoking_status_df):
+    # save patient smoking status to CSV
     patient_smoking_status_df.to_csv(
         output_path / "patient_smoking_status.csv",
         index=False,
     )
 
     patient_smoking_status_df.head(20)
+    return
+
+
+@app.cell
+def _(figures_path, patient_smoking_status_df):
+    status_counts = (
+        patient_smoking_status_df["smoking_status"]
+        .value_counts()
+        .rename_axis("status")
+        .reset_index(name="patients")
+    )
+
+    fig, ax = plt.subplots(figsize=(6, 4))
+
+    bars = ax.bar(
+        status_counts["status"],
+        status_counts["patients"],
+    )
+
+    ax.set_title(
+        "Patient smoking status",
+        fontsize=15,
+        weight="bold",
+    )
+
+    ax.set_xlabel("")
+    ax.set_ylabel("Patients")
+
+    for bar in bars:
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height(),
+            f"{int(bar.get_height())}",
+            ha="center",
+            va="bottom",
+            fontsize=10,
+        )
+
+    plt.tight_layout()
+
+    plt.savefig(
+        figures_path / "01_patient_smoking_status.png",
+        dpi=300,
+    )
+
+    plt.show()
+    return
+
+
+@app.cell
+def _(figures_path, normalized_evidence_df):
+    def _():
+        medcat_patients = set(
+            normalized_evidence_df
+            .query("source == 'MedCAT'")
+            ["subject_id"]
+        )
+
+        icd_patients = set(
+            normalized_evidence_df
+            .query("source == 'ICD9'")
+            ["subject_id"]
+        )
+
+        evidence_summary = pd.DataFrame(
+            {
+                "Source": [
+                    "MedCAT only",
+                    "ICD-9 only",
+                    "Both",
+                ],
+                "Patients": [
+                    len(medcat_patients - icd_patients),
+                    len(icd_patients - medcat_patients),
+                    len(medcat_patients & icd_patients),
+                ],
+            }
+        )
+
+        fig, ax = plt.subplots(figsize=(6,4))
+
+        bars = ax.bar(
+            evidence_summary["Source"],
+            evidence_summary["Patients"],
+        )
+
+        ax.set_title(
+            "Evidence sources",
+            fontsize=15,
+            weight="bold",
+        )
+
+        ax.set_ylabel("Patients")
+
+        for bar in bars:
+            ax.text(
+                bar.get_x()+bar.get_width()/2,
+                bar.get_height(),
+                int(bar.get_height()),
+                ha="center",
+                va="bottom",
+            )
+
+        plt.tight_layout()
+
+        plt.savefig(
+            figures_path / "02_evidence_sources.png",
+            dpi=300,
+        )
+        return plt.show()
+
+
+    _()
+    return
+
+
+@app.cell
+def _(figures_path, normalized_evidence_df):
+    def _():
+        concept_summary = (
+            normalized_evidence_df
+            .query("source == 'MedCAT'")
+            .groupby("concept")
+            .agg(
+                mentions=("concept", "size"),
+            )
+            .sort_values(
+                "mentions",
+                ascending=False,
+            )
+            .head(8)
+            .reset_index()
+        )
+
+        fig, ax = plt.subplots(figsize=(7,4))
+
+        bars = ax.barh(
+            concept_summary["concept"],
+            concept_summary["mentions"],
+        )
+
+        ax.invert_yaxis()
+
+        ax.set_title(
+            "Most frequent smoking concepts",
+            fontsize=15,
+            weight="bold",
+        )
+
+        ax.set_xlabel("Mentions")
+
+        for bar in bars:
+            ax.text(
+                bar.get_width(),
+                bar.get_y()+bar.get_height()/2,
+                f"{int(bar.get_width())}",
+                va="center",
+            )
+
+        plt.tight_layout()
+
+        plt.savefig(
+            figures_path / "03_top_concepts.png",
+            dpi=300,
+        )
+        return plt.show()
+
+
+    _()
+    return
+
+
+@app.cell
+def _(figures_path, normalized_evidence_df):
+    def _():
+        conflicts = (
+            normalized_evidence_df
+            .dropna(subset=["status"])
+            .groupby("subject_id")
+            .agg(
+                n_status=("status", "nunique"),
+            )
+        )
+
+        conflict_summary = pd.DataFrame(
+            {
+                "Category": [
+                    "Consistent",
+                    "Conflicting",
+                ],
+                "Patients": [
+                    (conflicts["n_status"] == 1).sum(),
+                    (conflicts["n_status"] > 1).sum(),
+                ],
+            }
+        )
+
+        fig, ax = plt.subplots(figsize=(5,4))
+
+        bars = ax.bar(
+            conflict_summary["Category"],
+            conflict_summary["Patients"],
+        )
+
+        ax.set_title(
+            "Evidence consistency",
+            fontsize=15,
+            weight="bold",
+        )
+
+        ax.set_ylabel("Patients")
+
+        for bar in bars:
+            ax.text(
+                bar.get_x()+bar.get_width()/2,
+                bar.get_height(),
+                int(bar.get_height()),
+                ha="center",
+                va="bottom",
+            )
+
+        plt.tight_layout()
+
+        plt.savefig(
+            figures_path / "04_evidence_consistency.png",
+            dpi=300,
+        )
+        return plt.show()
+
+
+    _()
+    return
+
+
+@app.cell
+def _(figures_path, normalized_evidence_df):
+    def _():
+        note_summary = (
+            normalized_evidence_df
+            .query("source == 'MedCAT'")
+            .groupby("category")
+            .agg(
+                patients=("subject_id", "nunique"),
+            )
+            .sort_values(
+                "patients",
+                ascending=False,
+            )
+            .head(8)
+            .reset_index()
+        )
+
+        fig, ax = plt.subplots(figsize=(8,4))
+
+        bars = ax.barh(
+            note_summary["category"],
+            note_summary["patients"],
+        )
+
+        ax.invert_yaxis()
+
+        ax.set_title(
+            "Patients identified by note type",
+            fontsize=15,
+            weight="bold",
+        )
+
+        ax.set_xlabel("Patients")
+
+        for bar in bars:
+            ax.text(
+                bar.get_width(),
+                bar.get_y()+bar.get_height()/2,
+                int(bar.get_width()),
+                va="center",
+            )
+
+        plt.tight_layout()
+
+        plt.savefig(
+            figures_path / "05_note_categories.png",
+            dpi=300,
+        )
+        return plt.show()
+
+
+    _()
     return
 
 
