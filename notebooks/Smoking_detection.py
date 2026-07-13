@@ -787,11 +787,241 @@ def _(diagnosis_df):
     )
 
     smoking_icd_df.head()
-    return
+    return (smoking_icd_df,)
+
+
+@app.cell
+def _(MEDCAT_MAPPING, evidence_df, smoking_icd_df):
+    # normalise evidence_df with status, group, and priority columns based on MEDCAT_MAPPING
+
+    norm_evidence_df = (
+        evidence_df
+        .assign(
+            source="MedCAT",
+        )
+        .assign(
+            status=lambda x: (
+                x["cui"]
+                .astype(str)
+                .map(lambda c: MEDCAT_MAPPING.get(c, {}).get("status"))
+            ),
+            group=lambda x: (
+                x["cui"]
+                .astype(str)
+                .map(lambda c: MEDCAT_MAPPING.get(c, {}).get("group"))
+            ),
+            priority=lambda x: (
+                x["cui"]
+                .astype(str)
+                .map(lambda c: MEDCAT_MAPPING.get(c, {}).get("priority"))
+            ),
+        )
+    )
+
+    # normalize smoking-related ICD-9 diagnoses into a similar structure as evidence_df
+    icd_evidence_df = (
+        smoking_icd_df
+        .rename(
+            columns={
+                "SUBJECT_ID": "subject_id",
+                "HADM_ID": "hadm_id",
+            }
+        )
+        .assign(
+            source="ICD9",
+            matched_text=lambda x: x["ICD9_CODE"],
+            concept=lambda x: x["description"],
+            cui=lambda x: x["ICD9_CODE"],
+            category="Diagnosis",
+            row_id=pd.NA,
+            chartdate=pd.NaT,
+            start=pd.NA,
+            end=pd.NA,
+            context=pd.NA,
+            description="ICD9 diagnosis",
+            priority=3,
+        )
+    )
+
+    selected_columns = [
+        "subject_id",
+        "hadm_id",
+        "row_id",
+        "chartdate",
+        "source",
+        "category",
+        "description",
+        "matched_text",
+        "concept",
+        "cui",
+        "status",
+        "group",
+        "priority",
+        "confidence",
+        "start",
+        "end",
+        "context",
+    ]
+
+    normalized_evidence_df = (
+        pd.concat(
+            [
+                norm_evidence_df[selected_columns],
+                icd_evidence_df[selected_columns],
+            ],
+            ignore_index=True,
+        )
+        .sort_values(
+            [
+                "subject_id",
+                "hadm_id",
+                "priority",
+                "confidence",
+            ],
+            ascending=[
+                True,
+                True,
+                False,
+                False,
+            ],
+        )
+        .reset_index(drop=True)
+    )
+
+    normalized_evidence_df.head(20)
+    return (normalized_evidence_df,)
 
 
 @app.cell
 def _():
+    # smoking status resolution priority
+    STATUS_PRIORITY = {
+        "current": 3,
+        "former": 2,
+        "never": 1,
+    }
+
+    #resolve one smoking status per patient
+    def resolve_patient_status(patient_df):
+        """
+        Resolve a single smoking status for one patient using all available evidence.
+        """
+
+        patient_df = patient_df.copy()
+
+        patient_df["status_priority"] = (
+            patient_df["status"]
+            .map(STATUS_PRIORITY)
+            .fillna(0)
+        )
+
+        best = (
+            patient_df
+            .sort_values(
+                [
+                    "status_priority",
+                    "confidence",
+                ],
+                ascending=False,
+            )
+            .iloc[0]
+        )
+
+        return pd.Series(
+            {
+                "smoking_status": best["status"],
+                "confidence": round(best["confidence"], 3),
+                "source_doc_count": (
+                    patient_df["source"] == "MedCAT"
+                ).sum(),
+                "notes": (
+                    "Conflicting evidence"
+                    if patient_df["status"].nunique() > 1
+                    else "Consistent evidence"
+                ),
+            }
+        )
+
+    return (resolve_patient_status,)
+
+
+@app.cell
+def _(normalized_evidence_df, resolve_patient_status):
+    # patient-level smoking status
+    resolved_patient_status_df = (
+        normalized_evidence_df
+        .dropna(subset=["status"])
+        .groupby("subject_id")
+        .apply(
+            resolve_patient_status,
+            include_groups=False,
+        )
+        .reset_index()
+        .rename(
+            columns={
+                "subject_id": "patient_id",
+            }
+        )
+    )
+    return (resolved_patient_status_df,)
+
+
+@app.cell
+def _(diagnosis_df, notes_df, resolved_patient_status_df):
+    # include patients without smoking evidence
+    all_patients_df = (
+        pd.concat(
+            [
+                notes_df["SUBJECT_ID"],
+                diagnosis_df["SUBJECT_ID"],
+            ]
+        )
+        .drop_duplicates()
+        .rename("patient_id")
+        .to_frame()
+    )
+
+    # merge resolved smoking status with all patients
+    patient_smoking_status_df = (
+        all_patients_df
+        .merge(
+            resolved_patient_status_df,
+            on="patient_id",
+            how="left",
+        )
+        .assign(
+            smoking_status=lambda x: (
+                x["smoking_status"]
+                .fillna("unknown")
+            ),
+            confidence=lambda x: (
+                x["confidence"]
+                .fillna(0)
+            ),
+            source_doc_count=lambda x: (
+                x["source_doc_count"]
+                .fillna(0)
+                .astype(int)
+            ),
+            notes=lambda x: (
+                x["notes"]
+                .fillna("No smoking evidence found")
+            ),
+        )
+        .sort_values("patient_id")
+        .reset_index(drop=True)
+    )
+    return (patient_smoking_status_df,)
+
+
+@app.cell
+def _(output_path, patient_smoking_status_df):
+    patient_smoking_status_df.to_csv(
+        output_path / "patient_smoking_status.csv",
+        index=False,
+    )
+
+    patient_smoking_status_df.head(20)
     return
 
 
