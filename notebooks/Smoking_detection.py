@@ -21,6 +21,7 @@ with app.setup:
     import numpy as np
     from pathlib import Path
     from tqdm.auto import tqdm
+    import pickle
 
 
 @app.cell
@@ -40,7 +41,7 @@ def _():
 
     notes_df = pd.read_csv(data_path / "NOTEEVENTS.csv")
     diagnosis_df = pd.read_csv(data_path / "DIAGNOSES_ICD_1000HADM_IDs.csv")
-    return diagnosis_df, model_path, notes_df
+    return diagnosis_df, model_path, notes_df, output_path
 
 
 @app.cell
@@ -383,40 +384,120 @@ def extract_entities(note_row, cat, context_window=60):
 
 
 @app.cell
-def _(cat, notes_df):
-    # run in batch mode to extract entities from all notes
-    all_entities = []
+def _(cat, notes_df, output_path):
+    cache_entities = output_path / "all_entities.pkl"
+    cache_evidence = output_path / "evidence_df.parquet"
 
-    for _, note in tqdm(
-        notes_df.iterrows(),
-        total=len(notes_df),
-        desc="Processing notes"
-    ):
 
-        all_entities.extend(
-            extract_entities(
-                note_row=note,
-                cat=cat,
-                context_window=60,
+    # load or create raw entities
+
+
+    if cache_entities.exists():
+
+        print("Loading cached entities...")
+
+        with open(cache_entities, "rb") as f:
+            all_entities = pickle.load(f)
+
+    else:
+
+        print("Running extraction...")
+
+        all_entities = []
+
+        for _, note in tqdm(
+            notes_df.iterrows(),
+            total=len(notes_df),
+            desc="Processing notes",
+        ):
+
+            all_entities.extend(
+                extract_entities(
+                    note_row=note,
+                    cat=cat,
+                    context_window=60,
+                )
             )
+
+        with open(cache_entities, "wb") as f:
+            pickle.dump(all_entities, f)
+
+        print(f"Saved: {cache_entities}")
+
+
+
+    # load or create evidence dataframe
+
+
+    if cache_evidence.exists():
+
+        print("Loading cached evidence dataframe...")
+
+        evidence_df = pd.read_parquet(cache_evidence)
+
+    else:
+
+        print("Building evidence dataframe...")
+
+        evidence_df = (
+            pd.DataFrame(all_entities)
+            .sort_values(
+                [
+                    "subject_id",
+                    "hadm_id",
+                    "row_id",
+                    "start",
+                ]
+            )
+            .reset_index(drop=True)
         )
 
-    # create evidence table
-    evidence_df = (
-        pd.DataFrame(all_entities)
-        .sort_values(
-            [
-                "subject_id",
-                "hadm_id",
-                "row_id",
-                "start",
-            ]
+        evidence_df.to_parquet(
+            cache_evidence,
+            index=False,
         )
-        .reset_index(drop=True)
-    )
+
+        print(f"Saved: {cache_evidence}")
+
+
+    print(f"\nEntities: {len(all_entities):,}")
+    print(f"Evidence rows: {len(evidence_df):,}")
 
     evidence_df.head(20)
-    return (evidence_df,)
+    return all_entities, evidence_df
+
+
+@app.cell
+def _(cat):
+    import inspect
+
+    methods = [
+        name
+        for name in dir(cat)
+        if any(
+            keyword in name.lower()
+            for keyword in [
+                "multi",
+                "batch",
+                "pipe",
+                "text",
+                "entity",
+            ]
+        )
+    ]
+
+    methods
+    return
+
+
+@app.cell
+def _(all_entities, output_path):
+    cache_file = output_path / "all_entities.pkl"
+
+    with open(cache_file, "wb") as f:
+        pickle.dump(all_entities, f)
+
+    return
 
 
 @app.cell
